@@ -5,6 +5,11 @@
 
 using namespace std;
 
+/**
+ * @brief Metody str 1.
+ * @author Kamil
+ */
+
 matrix::matrix() {
     rozmiar = 0;
     dane.reset();
@@ -92,6 +97,12 @@ int matrix::pokaz(int x, int y) {
 
     return dane[static_cast<size_t>(x) * rozmiar + y];
 }
+
+/**
+     * @brief Metody str 2.
+     * @author Patrycja
+     */
+
 
 matrix& matrix::nad_przekatna(void) {
     for (int x = 0; x < rozmiar; ++x) {
