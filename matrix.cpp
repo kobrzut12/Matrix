@@ -59,7 +59,7 @@ matrix& matrix::alokuj(int n) {
     if (static_cast<size_t>(n) >
         numeric_limits<size_t>::max() / sizeof(int) / static_cast<size_t>(n)) {
         throw length_error("Zbyt duza macierz.");
-        }
+    }
 
     if (static_cast<size_t>(n) * n > pojemnosc) {
         unique_ptr<int[]> nowa(new int[static_cast<size_t>(n) * n]);
@@ -91,4 +91,85 @@ int matrix::pokaz(int x, int y) {
     }
 
     return dane[static_cast<size_t>(x) * rozmiar + y];
+}
+
+matrix& matrix::nad_przekatna(void) {
+    for (int x = 0; x < rozmiar; ++x) {
+        for (int y = 0; y < rozmiar; ++y) {
+            dane[static_cast<size_t>(x) * rozmiar + y] = (y > x) ? 1 : 0;
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::szachownica(void) {
+    for (int x = 0; x < rozmiar; ++x) {
+        for (int y = 0; y < rozmiar; ++y) {
+            dane[static_cast<size_t>(x) * rozmiar + y] = (x + y) % 2;
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::operator+(matrix& m) {
+    if (rozmiar != m.rozmiar) {
+        throw invalid_argument("Macierze musza miec takie same wymiary.");
+    }
+
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] += m.dane[i];
+    }
+    return *this;
+}
+
+matrix& matrix::operator*(matrix& m) {
+    if (rozmiar != m.rozmiar) {
+        throw invalid_argument("Macierze musza miec takie same wymiary.");
+    }
+
+    const size_t n = static_cast<size_t>(rozmiar);
+    const size_t liczba_elementow = n * n;
+    if (liczba_elementow == 0) {
+        return *this;
+    }
+
+    // Zachowaj dane obu macierzy do końca obliczeń, również gdy m jest *this.
+    unique_ptr<int[]> wynik(new int[liczba_elementow]());
+    for (size_t x = 0; x < n; ++x) {
+        for (size_t y = 0; y < n; ++y) {
+            for (size_t k = 0; k < n; ++k) {
+                wynik[x * n + y] += dane[x * n + k] * m.dane[k * n + y];
+            }
+        }
+    }
+
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] = wynik[i];
+    }
+    return *this;
+}
+
+matrix& matrix::operator+(int a) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] += a;
+    }
+    return *this;
+}
+
+matrix& matrix::operator*(int a) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] *= a;
+    }
+    return *this;
+}
+
+matrix& matrix::operator-(int a) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] -= a;
+    }
+    return *this;
 }
