@@ -5,7 +5,8 @@
 using namespace std;
 class matrix {
 private:
-    int rozmiar;
+    int rozmiar = 0;
+    size_t pojemnosc = 0;
     unique_ptr<int[]> dane;
 public:
     matrix(void);
