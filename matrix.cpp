@@ -1,9 +1,20 @@
 #include "matrix.h"
+#include <algorithm>
 #include <limits>
+#include <numeric>
+#include <random>
 #include <stdexcept>
 #include <utility>
+#include <vector>
 
 using namespace std;
+
+namespace {
+mt19937& generator() {
+    static mt19937 engine(random_device{}());
+    return engine;
+}
+}
 
 /**
  * @brief Metody str 1.
@@ -96,6 +107,58 @@ int matrix::pokaz(int x, int y) {
     }
 
     return dane[static_cast<size_t>(x) * rozmiar + y];
+}
+
+matrix& matrix::odwroc(void) {
+    for (int i = 0; i < rozmiar; ++i) {
+        for (int j = i + 1; j < rozmiar; ++j) {
+            swap(dane[static_cast<size_t>(i) * rozmiar + j],
+                 dane[static_cast<size_t>(j) * rozmiar + i]);
+        }
+    }
+    return *this;
+}
+
+matrix& matrix::losuj(void) {
+    uniform_int_distribution<int> distribution(0, 9);
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] = distribution(generator());
+    }
+    return *this;
+}
+
+matrix& matrix::losuj(int x) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    if (x < 0 || static_cast<size_t>(x) > liczba_elementow) {
+        throw invalid_argument("Liczba losowanych pol jest nieprawidlowa.");
+    }
+    if (x == 0) {
+        return *this;
+    }
+
+    vector<size_t> pozycje(liczba_elementow);
+    iota(pozycje.begin(), pozycje.end(), 0);
+    shuffle(pozycje.begin(), pozycje.end(), generator());
+
+    uniform_int_distribution<int> distribution(0, 9);
+    for (int i = 0; i < x; ++i) {
+        dane[pozycje[static_cast<size_t>(i)]] = distribution(generator());
+    }
+    return *this;
+}
+
+matrix& matrix::diagonalna(int* t) {
+    if (t == nullptr) {
+        throw invalid_argument("Tablica nie moze byc nullptr.");
+    }
+
+    for (int i = 0; i < rozmiar; ++i) {
+        for (int j = 0; j < rozmiar; ++j) {
+            dane[static_cast<size_t>(i) * rozmiar + j] = (i == j) ? t[i] : 0;
+        }
+    }
+    return *this;
 }
 
 /**
