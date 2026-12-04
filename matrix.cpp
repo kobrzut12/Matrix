@@ -161,6 +161,66 @@ matrix& matrix::diagonalna(int* t) {
     return *this;
 }
 
+matrix& matrix::diagonalna_k(int k, int* t) {
+    if (t == nullptr) {
+        throw invalid_argument("Tablica nie moze byc nullptr.");
+    }
+    if (k == 0) {
+        return diagonalna(t);
+    }
+    if (rozmiar <= 0 || k < -(rozmiar - 1) || k > rozmiar - 1) {
+        throw out_of_range("Numer przekatnej poza macierza.");
+    }
+
+    for (size_t i = 0; i < static_cast<size_t>(rozmiar) * rozmiar; ++i) {
+        dane[i] = 0;
+    }
+
+    int x = k < 0 ? -k : 0;
+    int y = k > 0 ? k : 0;
+    for (int i = 0; x + i < rozmiar && y + i < rozmiar; ++i) {
+        dane[static_cast<size_t>(x + i) * rozmiar + (y + i)] = t[i];
+    }
+    return *this;
+}
+
+matrix& matrix::kolumna(int x, int* t) {
+    if (x < 0 || x >= rozmiar) {
+        throw out_of_range("Indeks kolumny poza macierza.");
+    }
+    if (t == nullptr) {
+        throw invalid_argument("Tablica nie moze byc nullptr.");
+    }
+
+    for (int i = 0; i < rozmiar; ++i) {
+        dane[static_cast<size_t>(i) * rozmiar + x] = t[i];
+    }
+    return *this;
+}
+
+matrix& matrix::wiersz(int y, int* t) {
+    if (y < 0 || y >= rozmiar) {
+        throw out_of_range("Indeks wiersza poza macierza.");
+    }
+    if (t == nullptr) {
+        throw invalid_argument("Tablica nie moze byc nullptr.");
+    }
+
+    for (int i = 0; i < rozmiar; ++i) {
+        dane[static_cast<size_t>(y) * rozmiar + i] = t[i];
+    }
+    return *this;
+}
+
+matrix& matrix::przekatna(void) {
+    for (int i = 0; i < rozmiar; ++i) {
+        for (int j = 0; j < rozmiar; ++j) {
+            dane[static_cast<size_t>(i) * rozmiar + j] = (i == j) ? 1 : 0;
+        }
+    }
+    return *this;
+}
+
 /**
      * @brief Metody str 2.
      * @author Patrycja
