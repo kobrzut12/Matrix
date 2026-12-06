@@ -1,3 +1,8 @@
+/**
+ * @file matrix.cpp
+ * @brief Implementacja metod i operatorów klasy matrix.
+ */
+
 #include "matrix.h"
 #include <algorithm>
 #include <limits>
@@ -10,13 +15,18 @@
 using namespace std;
 
 namespace {
+/**
+ * @brief Udostępnia generator liczb pseudolosowych używany przez losuj().
+ * @details Generator jest inicjalizowany przy pierwszym wywołaniu.
+ * @return Referencja do generatora.
+ */
 mt19937& generator() {
     static mt19937 engine(random_device{}());
     return engine;
 }
 }
 
-/**
+/*
  * @brief Metody str 1.
  * @author Kamil
  */
@@ -221,7 +231,7 @@ matrix& matrix::przekatna(void) {
     return *this;
 }
 
-/**
+/*
      * @brief Metody str 2.
      * @author Patrycja
      */
@@ -277,7 +287,6 @@ matrix& matrix::operator*(matrix& m) {
         return *this;
     }
 
-    // Zachowaj dane obu macierzy do końca obliczeń, również gdy m jest *this.
     unique_ptr<int[]> wynik(new int[liczba_elementow]());
     for (size_t x = 0; x < n; ++x) {
         for (size_t y = 0; y < n; ++y) {
