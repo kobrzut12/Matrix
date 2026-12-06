@@ -392,3 +392,58 @@ matrix& matrix::operator()(double a) {
     }
     return *this;
 }
+
+std::ostream& operator<<(std::ostream& o, matrix& m) {
+    for (int i = 0; i < m.rozmiar; ++i) {
+        for (int j = 0; j < m.rozmiar; ++j) {
+            if (j > 0) {
+                o << ' ';
+            }
+            o << m.dane[static_cast<size_t>(i) * m.rozmiar + j];
+        }
+        o << '\n';
+    }
+    return o;
+}
+
+bool matrix::operator==(const matrix& m) {
+    if (rozmiar != m.rozmiar) {
+        return false;
+    }
+
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        if (dane[i] != m.dane[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool matrix::operator>(const matrix& m) {
+    if (rozmiar != m.rozmiar || rozmiar == 0) {
+        return false;
+    }
+
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        if (dane[i] <= m.dane[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool matrix::operator<(const matrix& m) {
+    if (rozmiar != m.rozmiar || rozmiar == 0) {
+        return false;
+    }
+
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        if (dane[i] >= m.dane[i]) {
+            return false;
+        }
+    }
+    return true;
+}
