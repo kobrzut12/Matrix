@@ -343,3 +343,52 @@ matrix operator-(int a, matrix& m) {
     }
     return wynik;
 }
+
+matrix& matrix::operator++(int) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        ++dane[i];
+    }
+    return *this;
+}
+
+matrix& matrix::operator--(int) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        --dane[i];
+    }
+    return *this;
+}
+
+matrix& matrix::operator+=(int a) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] += a;
+    }
+    return *this;
+}
+
+matrix& matrix::operator-=(int a) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] -= a;
+    }
+    return *this;
+}
+
+matrix& matrix::operator*=(int a) {
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] *= a;
+    }
+    return *this;
+}
+
+matrix& matrix::operator()(double a) {
+    const int wartosc = static_cast<int>(a);
+    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        dane[i] += wartosc;
+    }
+    return *this;
+}
