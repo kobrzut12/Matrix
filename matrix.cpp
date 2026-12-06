@@ -345,19 +345,11 @@ matrix operator-(int a, matrix& m) {
 }
 
 matrix& matrix::operator++(int) {
-    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
-    for (size_t i = 0; i < liczba_elementow; ++i) {
-        ++dane[i];
-    }
-    return *this;
+    return *this += 1;
 }
 
 matrix& matrix::operator--(int) {
-    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
-    for (size_t i = 0; i < liczba_elementow; ++i) {
-        --dane[i];
-    }
-    return *this;
+    return *this -= 1;
 }
 
 matrix& matrix::operator+=(int a) {
@@ -385,12 +377,7 @@ matrix& matrix::operator*=(int a) {
 }
 
 matrix& matrix::operator()(double a) {
-    const int wartosc = static_cast<int>(a);
-    const size_t liczba_elementow = static_cast<size_t>(rozmiar) * rozmiar;
-    for (size_t i = 0; i < liczba_elementow; ++i) {
-        dane[i] += wartosc;
-    }
-    return *this;
+    return *this += static_cast<int>(a);
 }
 
 std::ostream& operator<<(std::ostream& o, matrix& m) {
