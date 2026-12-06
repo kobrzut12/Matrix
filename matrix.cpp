@@ -316,3 +316,30 @@ matrix& matrix::operator-(int a) {
     }
     return *this;
 }
+
+matrix operator+(int a, matrix& m) {
+    matrix wynik(m);
+    const size_t liczba_elementow = static_cast<size_t>(wynik.rozmiar) * wynik.rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        wynik.dane[i] += a;
+    }
+    return wynik;
+}
+
+matrix operator*(int a, matrix& m) {
+    matrix wynik(m);
+    const size_t liczba_elementow = static_cast<size_t>(wynik.rozmiar) * wynik.rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        wynik.dane[i] *= a;
+    }
+    return wynik;
+}
+
+matrix operator-(int a, matrix& m) {
+    matrix wynik(m);
+    const size_t liczba_elementow = static_cast<size_t>(wynik.rozmiar) * wynik.rozmiar;
+    for (size_t i = 0; i < liczba_elementow; ++i) {
+        wynik.dane[i] = a - wynik.dane[i];
+    }
+    return wynik;
+}
