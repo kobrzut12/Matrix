@@ -231,6 +231,15 @@ matrix& matrix::przekatna(void) {
     return *this;
 }
 
+matrix& matrix::pod_przekatna(void) {
+    for (int i = 0; i < rozmiar; ++i) {
+        for (int j = 0; j < rozmiar; ++j) {
+            dane[static_cast<size_t>(i) * rozmiar + j] = (i > j) ? 1 : 0;
+        }
+    }
+    return *this;
+}
+
 /*
      * @brief Metody str 2.
      * @author Patrycja
@@ -255,14 +264,6 @@ matrix& matrix::szachownica(void) {
     return *this;
 }
 
-matrix& matrix::pod_przekatna(void) {
-    for (int i = 0; i < rozmiar; ++i) {
-        for (int j = 0; j < rozmiar; ++j) {
-            dane[static_cast<size_t>(i) * rozmiar + j] = (i > j) ? 1 : 0;
-        }
-    }
-    return *this;
-}
 
 matrix& matrix::operator+(matrix& m) {
     if (rozmiar != m.rozmiar) {
